@@ -1,0 +1,41 @@
+
+
+<mat-card class="table-responsive" class="mt-5 text-center">
+    <table class="table table-bordered" *ngIf="getStdsInfo.length > 0 ;else  nostd">
+        <thead>
+            <tr>
+                <th>Sr.No</th>
+                <th>First Name</th>
+                <th>Lname</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Is Active</th>
+                <th>Edit</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let std of getStdsInfo; let i = index ; trackBy : trackByFun">
+                <td>{{i+1}}</td>
+                <td>{{std.fname}}</td>
+                <td>{{std.lname}}</td>
+                <td>{{std.email}}</td>
+                <td>{{std.contact}}</td>
+                <td>{{std.isActive ? 'Yes' : 'No'}}</td>
+                <td>
+                    <button (click)="onEditStd(std)"
+                    mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                </td>
+                <td>
+                    <button (click)="onRemoveStd(std.stdId)"
+                    mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <ng-template #nostd>
+        <p class="alert alert-info">No Student Added Yet !!</p>
+    </ng-template>
+
+</mat-card>
